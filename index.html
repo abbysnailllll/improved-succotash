@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abby Serrao — Lighting and Projection Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-bar">
+      <button class="nav-btn nav-brand active" id="nav-ian" onclick="showView('ian')">
+        <span>Abby Serrao</span>
+        <span class="nav-brand-ornament" aria-hidden="true"></span>
+        <span class="nav-brand-subtitle">Lighting Design / Projection Design / Programming</span>
+      </button>
+
+      <div class="nav-dropdown">
+        <button class="nav-btn" id="nav-archive" onclick="openArchiveCategory('theatre-opera')">Design</button>
+        <div class="dropdown-menu">
+          <button class="dropdown-item" onclick="openArchiveCategory('theatre-opera')">Theatre &amp; Opera</button>
+          <button class="dropdown-item" onclick="openArchiveCategory('concerts')">Concerts</button>
+          <button class="dropdown-item" onclick="openArchiveCategory('dance')">Dance</button>
+        </div>
+      </div>
+
+      <button class="nav-btn" id="nav-about" onclick="showView('about')">About</button>
+      <button class="nav-btn" id="nav-resume" onclick="showView('resume')">Resume</button>
+    </div>
+  </header>
+
+  <section id="view-ian" class="view active">
+    <section class="home-intro" aria-labelledby="home-intro-title">
+      <video class="home-intro-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
+        <source src="videos/main-wall-2.mp4?v=1" type="video/mp4">
+      </video>
+      <div class="home-intro-content">
+        <div class="home-intro-card">
+          <h1 id="home-intro-title">Abby Serrao</h1>
+          <p>Lighting Design / Projection Design / Programming</p>
+        </div>
+        <a class="home-intro-scroll" href="#slideshow-stage" aria-label="Scroll to gallery"><span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="slideshow-stage" id="slideshow-stage">
+      <div class="gallery-popup" id="gallery-popup" role="region" aria-label="Photo gallery">
+        <div class="gallery-popup-header">
+          <span class="gallery-label">Project Gallery</span>
+          <button class="ui-btn" id="play-toggle" type="button" onclick="toggleAutoplay()">Pause</button>
+        </div>
+        <div class="gallery-frame">
+          <div class="gallery-popup-viewer">
+            <button class="gallery-popup-arrow" type="button" onclick="stepGalleryPopup(-1)" aria-label="Previous photo">‹</button>
+            <button class="gallery-popup-open" type="button" onclick="openGalleryLightbox()" aria-label="Enlarge current photo" aria-haspopup="dialog" aria-controls="gallery-lightbox">
+              <img id="gallery-popup-image" alt="">
+            </button>
+            <button class="gallery-popup-arrow" type="button" onclick="stepGalleryPopup(1)" aria-label="Next photo">›</button>
+          </div>
+          <div class="gallery-popup-thumbs" id="gallery-popup-thumbs" aria-label="Choose a photo"></div>
+        </div>
+      </div>
+    </div>
+    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Enlarged project gallery photo">
+      <button class="gallery-lightbox-close" id="gallery-lightbox-close" type="button" onclick="closeGalleryLightbox()" aria-label="Close enlarged photo">×</button>
+      <button class="gallery-popup-arrow gallery-lightbox-arrow" type="button" onclick="stepGalleryPopup(-1)" aria-label="Previous photo">‹</button>
+      <img id="gallery-lightbox-image" alt="">
+      <button class="gallery-popup-arrow gallery-lightbox-arrow" type="button" onclick="stepGalleryPopup(1)" aria-label="Next photo">›</button>
+    </dialog>
+  </section>
+
+  <section id="view-archive" class="view">
+    <div class="container">
+      <h2 class="category-heading" id="category-heading">Theatre &amp; Opera</h2>
+      <div class="archive-grid" id="archive-grid"></div>
+    </div>
+  </section>
+
+  <section id="view-about" class="view">
+    <div class="container">
+      <div class="about-layout">
+        <img src="images/HEADSHOT.jpeg" alt="Abby Serrao">
+        <div class="about-text">
+          <h2>Abby is a driven collaborator who creates lighting for a variety of performance styles and entertainment spaces.</h2>
+          <p>Abby is based in NJ/NYC and is a graduate of Rutgers University's Mason Gross School of the Arts, where she earned a BFA in theatrical lighting design.</p>
+
+          <div class="contact-block">
+            <form class="contact-form" id="contact-form" onsubmit="sendContactForm(event)">
+              <div class="contact-field">
+                <label for="contact-name">Name</label>
+                <div class="contact-input-frame">
+                  <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-email">Email</label>
+                <div class="contact-input-frame">
+                  <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-message">Message</label>
+                <div class="contact-input-frame contact-input-frame--textarea">
+                  <textarea id="contact-message" name="message" rows="5" required></textarea>
+                </div>
+              </div>
+
+              <button class="contact-submit" type="submit">Send</button>
+              <p class="contact-form-status" id="contact-form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-resume" class="view">
+    <div class="container">
+      <div class="resume-header">
+        <h2>Resume</h2>
+        <a href="resume.pdf" download="Abby_Serrao_Resume.pdf" class="download-btn">Download PDF</a>
+      </div>
+      <div class="resume-preview">
+        <img src="resume-preview/resume.pdf.png" alt="Abby Serrao resume">
+      </div>
+    </div>
+  </section>
+
+  <div class="project-modal" id="project-modal">
+    <button class="modal-close" onclick="closeProjectModal()">Close [ESC]</button>
+    <div class="modal-content">
+      <div class="modal-slider">
+        <img id="modal-img" alt="">
+        <div class="modal-nav">
+          <button class="ui-btn" onclick="stepProjectSlide(-1)">Prev</button>
+          <span id="modal-counter" style="font-size:12px; color:#888888;">1 / 1</span>
+          <button class="ui-btn" onclick="stepProjectSlide(1)">Next</button>
+        </div>
+        <div class="modal-thumbs" id="modal-thumbs"></div>
+      </div>
+      <div class="modal-info">
+        <h2 id="modal-title"></h2>
+        <div class="modal-sub" id="modal-sub"></div>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <span>Drop a line</span>
+      <button class="email-link" type="button" aria-label="Email Abby" onclick="contactByEmail()">Email</button>
+      <a href="https://www.instagram.com/aserraolx/" target="_blank" rel="noopener noreferrer">@aserraolx</a>
+      <a href="https://www.linkedin.com/in/abigail-serrao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="photos.js/photos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
